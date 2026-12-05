@@ -77,8 +77,8 @@ fun DashboardScreen(focus: Boolean, onFocus: () -> Unit, onNav: (Int) -> Unit, o
                 for (i in 0 until minOf(n, 12)) Box(Modifier.size(10.dp).let { m -> if (i < filled) m.then(Modifier.background(color, androidx.compose.foundation.shape.CircleShape)) else m.then(Modifier.background(track, androidx.compose.foundation.shape.CircleShape)) })
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button({ e.toggle() }, Modifier.weight(1.6f).height(52.dp), colors = ButtonDefaults.buttonColors(containerColor = color), shape = RoundedCornerShape(14.dp)) {
-                    Text(when (e.status) { Status.IDLE -> if (e.phase == Phase.STUDY) "Start Studying" else "Start Break"; Status.RUNNING -> "Pause"; Status.PAUSED -> "Resume" }, fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+                Button({ e.toggle() }, Modifier.weight(1.5f).height(52.dp), colors = ButtonDefaults.buttonColors(containerColor = color), shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 8.dp)) {
+                    Text(when (e.status) { Status.IDLE -> "Start"; Status.RUNNING -> "Pause"; Status.PAUSED -> "Resume" }, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false) }
                 OutlinedButton({ if (e.status == Status.IDLE) e.skip() else confirm = "skip" }, Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 4.dp)) { Text("Skip", maxLines = 1, softWrap = false) }
                 OutlinedButton({ confirm = "reset" }, Modifier.weight(1f).height(52.dp), enabled = e.canReset(), shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 4.dp)) { Text("Reset", maxLines = 1, softWrap = false) }
             }
